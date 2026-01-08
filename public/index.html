@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>T-Feed Pro</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h1 class="logo">T</h1>
+            <h2 id="modalTitle">Iniciar Sesión</h2>
+            <form id="authForm">
+                <input type="text" id="username" placeholder="@usuario" required minlength="3" />
+                <input type="password" id="password" placeholder="Contraseña (min 6)" required minlength="6" />
+                <button type="submit" class="primary-btn">Entrar</button>
+            </form>
+            <p class="switch-auth">
+                ¿No tienes cuenta? <a href="#" id="switchBtn">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+    
+    <div class="app-container hidden-app">
+        <header>
+            <div class="header-title">
+                <span class="logo">T</span>
+                <h1>Inicio</h1>
+            </div>
+            <div class="user-actions">
+                <span id="currentUserDisplay"></span>
+                <button id="logoutBtn" class="logout-btn">Salir</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="new-post-area">
+                <form id="postForm">
+                    <div class="input-wrapper">
+                        <textarea id="content" placeholder="¿Qué está pasando?" maxlength="280"></textarea>
+                    </div>
+                    
+                    <div id="mediaPreview" class="media-preview hidden"></div>
+                    
+                    <div class="post-controls">
+                        <input type="file" id="mediaFile" accept="image/*,video/*" style="display: none;">
+                        <button type="button" id="mediaBtn" class="icon-btn" title="Multimedia">📷</button>
+                        
+                        <div class="right-controls">
+                            <span id="charCount" class="char-count">280</span>
+                            <button type="submit" class="post-btn" disabled>Postear</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div id="postsList" class="posts-feed">
+                </div>
+            <div id="loading" class="loading-state">Cargando...</div>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
